@@ -1,8 +1,10 @@
-# grc-ssp-package
+<p align="center">
+  <img src="docs/header.png" width="100%" alt="grc-ssp-package: A System Security Plan where every control links to code and evidence, and CI fails on drift. 41 controls traced; 31 / 9 / 1 satisfied / partial / to test; 81 / 0 links checked / broken">
+</p>
 
-**A System Security Plan for a real Azure lab where every control statement links to code and evidence, the OSCAL is generated from the same data as the prose, and CI fails if they drift.**
+**A System Security Plan for a real Azure lab where every control statement links to code and evidence, the OSCAL is generated from the same data as the prose, and CI fails if they drift.** 41 NIST 800-53 Rev 5 controls (31 satisfied, 9 partial, 1 to be tested), OSCAL 1.1.2, 81 links checked and 0 broken.
 
-[![ci](https://github.com/Saivignesh-1177/grc-ssp-package/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/grc-ssp-package/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Saivignesh-1177/grc-ssp-package)](https://github.com/Saivignesh-1177/grc-ssp-package/releases) [![license](https://img.shields.io/github/license/Saivignesh-1177/grc-ssp-package)](LICENSE) ![OSCAL 1.1.2](https://img.shields.io/badge/OSCAL-1.1.2-blue) ![NIST 800-53 Rev 5](https://img.shields.io/badge/NIST%20800--53-Rev%205%20Moderate%20(tailored)-blue)
+[![CI](https://github.com/Saivignesh-1177/grc-ssp-package/actions/workflows/ci.yml/badge.svg)](https://github.com/Saivignesh-1177/grc-ssp-package/actions/workflows/ci.yml) [![release](https://img.shields.io/github/v/release/Saivignesh-1177/grc-ssp-package)](https://github.com/Saivignesh-1177/grc-ssp-package/releases) [![license](https://img.shields.io/github/license/Saivignesh-1177/grc-ssp-package)](LICENSE)
 
 [![Control coverage heatmap: 41 controls by family, coloured by assessment outcome, with POA&M counts](docs/demo/coverage-heatmap.svg)](docs/demo/coverage-heatmap.svg)
 
@@ -111,6 +113,7 @@ This package is the plan; that project keeps the evidence fresh.
 ## How it fits together
 
 ```mermaid
+%%{init: {'theme':'neutral'}}%%
 flowchart LR
   csv[data/lab-control-mapping.csv<br/>copied from the lab] -->|derived, checked| data[data/controls.json<br/>single source]
   data --> bo[tools/build_oscal.py] --> oscal[oscal/ssp.json<br/>OSCAL 1.1.2 SSP]
