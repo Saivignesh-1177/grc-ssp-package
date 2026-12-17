@@ -5,6 +5,7 @@ The working tree is never modified.
 
     python docs/demo/break_copy.py poam      # POA&M row citing a control the SSP does not have
     python docs/demo/break_copy.py stale     # edit data/controls.json without regenerating
+    python docs/demo/break_copy.py anchor    # rename a heading so an existing #anchor breaks
 """
 import shutil
 import subprocess
@@ -25,7 +26,12 @@ def main() -> int:
         if kind == "poam":
             with open(dst / "poam" / "POAM.csv", "a", encoding="utf-8", newline="") as fh:
                 fh.write(ROW)
-            cmd = ["tools/check_consistency.py"]
+            cmd = ["tools/check_links.py" if False else "tools/check_consistency.py"]
+        elif kind == "anchor":
+            p = dst / "ssp" / "SSP.md"
+            p.write_text(p.read_text(encoding="utf-8").replace(
+                "### AC-6 Least Privilege", "### AC-6 Least-Privilege (renamed)", 1), encoding="utf-8", newline="\n")
+            cmd = ["tools/check_links.py"]
         else:
             p = dst / "data" / "controls.json"
             p.write_text(p.read_text(encoding="utf-8").replace(
